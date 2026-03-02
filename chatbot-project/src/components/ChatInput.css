@@ -1,0 +1,40 @@
+.send-button,
+.clear-button {
+  padding: 12px 20px;
+  margin: 10px;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+}
+
+.send-button {
+  background-color: rgb(25, 135, 84);
+  color: white;
+}
+
+.clear-button {
+  background-color: rgb(230, 230, 230);
+}
+
+.chat-input {
+  padding: 12px 15px;
+  border-radius: 10px;
+  border-width: 1px;
+  font-size: 15px;
+
+  /* allow input to grow to available space but avoid overflowing */
+  flex: 1 1 auto;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.chat-input-container {
+  display: flex;
+  margin-bottom: 60px;
+  align-items: center; /* keep input and buttons the same vertical alignment/height */
+}

@@ -1,0 +1,107 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Exercise 4</title>
+    <style>
+      body {
+        margin-top: 0px;
+        margin-bottom: 0px;
+      }
+
+      .app-container {
+        background-color: rgb(222, 222, 222);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+      }
+
+      .buttons {
+        background-color: rgb(25, 135, 84);
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        margin: 5px;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+      const paragraph = <p>This is a paragraph</p>;
+      const button = <button>Click me</button>;
+
+      function UpdateButton({ count, setCount, buttonRef }) {
+        const times = count <= 1 ? "time" : "times";
+
+        return (
+          <div>
+            <button
+              className="buttons"
+              ref={buttonRef}
+              onClick={() => setCount(count + 1)}
+            >
+              Clicked {count} {times}
+            </button>
+          </div>
+        );
+      }
+
+      function ResetButton({ setCount }) {
+        return (
+          <div>
+            <button className="buttons" onClick={() => setCount(0)}>
+              {" "}
+              Reset{" "}
+            </button>
+          </div>
+        );
+      }
+
+      function AutoClickButton({ setCount, buttonRef }) {
+        function autoClick() {
+          setInterval(() => {
+            if (buttonRef.current) {
+              buttonRef.current.click();
+            }
+          }, 1000);
+        }
+
+        return (
+          <div>
+            <button className="buttons" onClick={autoClick}>
+              {" "}
+              Auto Click{" "}
+            </button>
+          </div>
+        );
+      }
+
+      function App() {
+        const [count, setCount] = React.useState(0);
+        const buttonRef = React.useRef(null);
+        return (
+          <div className="app-container">
+            <UpdateButton
+              count={count}
+              setCount={setCount}
+              buttonRef={buttonRef}
+            />
+            <ResetButton setCount={setCount} />
+            <AutoClickButton setCount={setCount} buttonRef={buttonRef} />
+          </div>
+        );
+      }
+
+      const container = document.querySelector(".js-container");
+      ReactDOM.createRoot(container).render(<App />);
+    </script>
+  </body>
+</html>

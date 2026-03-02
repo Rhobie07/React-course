@@ -1,0 +1,119 @@
+<!doctype html>
+<html>
+  <head>
+    <title>React Basics</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+    <div class="js-container1"></div>
+    <div class="js-container2"></div>
+    <div class="js-container3"></div>
+    <div class="js-container4"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/dayjs.js"></script>
+
+    <script src="react-basics.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+      const button = <button>Click me</button>;
+      const paragraph = <p>This is a paragraph</p>;
+
+      const element = (
+        <div>
+          {button}
+          {paragraph}
+        </div>
+      );
+
+      const container = document.querySelector(".js-container");
+      ReactDOM.createRoot(container).render(element);
+
+      const button1 = <button>Good Job!</button>;
+      const paragraph1 = <p>My Name is Robert</p>;
+
+      const element1 = (
+        <div>
+          {button1}
+          {paragraph1}
+        </div>
+      );
+
+      const container1 = document.querySelector(".js-container1");
+      ReactDOM.createRoot(container1).render(element1);
+
+      const button2 = <button>Add to Cart</button>;
+      const paragraph2 = <p>Cotton Stocks</p>;
+      const paragraph2_1 = <p>Price: $10</p>;
+
+      const element2 = (
+        <div>
+          {paragraph2}
+          {paragraph2_1}
+          {button2}
+        </div>
+      );
+
+      const container2 = document.querySelector(".js-container2");
+      ReactDOM.createRoot(container2).render(element2);
+
+      var socks = 10;
+      var Tshirts = 8;
+      var shippingCost = 5;
+
+      var productCost = socks + Tshirts * 2;
+
+      const productCostElement = <p>Product cost: ${productCost}</p>;
+      const shippingCostElement = <p>Shipping cost: ${shippingCost}</p>;
+      const totalCostElement = <p>Total cost: ${productCost + shippingCost}</p>;
+      const buttonPlaceOrder = <button>Place Your Order</button>;
+
+      const orderSummaryElement = (
+        <div>
+          {productCostElement}
+          {shippingCostElement}
+          {totalCostElement}
+          {buttonPlaceOrder}
+        </div>
+      );
+
+      const orderSummaryContainer = document.querySelector(".js-container3");
+      ReactDOM.createRoot(orderSummaryContainer).render(orderSummaryElement);
+
+      const currentDate = dayjs().format("MMMM D");
+      const dateElement = <p>Today's date is: {currentDate}</p>;
+      const currentTime = dayjs().format("HH:mm:ss");
+      const timeElement = <p>Current time: {currentTime}</p>;
+
+      const dateTimeElement = (
+        <div>
+          {dateElement}
+          {timeElement}
+        </div>
+      );
+
+      setInterval(() => {
+        const currentTime = dayjs().format("HH:mm:ss");
+        const timeElement = <p>Current time: {currentTime}</p>;
+
+        const dateTimeElement = (
+          <div>
+            {dateElement}
+            {timeElement}
+          </div>
+        );
+
+        const dateContainer = document.querySelector(".js-container4");
+        const root = ReactDOM.createRoot(dateContainer);
+        root.render(dateTimeElement);
+      }, 1000);
+
+      const dateContainer = document.querySelector(".js-container4");
+      const root = ReactDOM.createRoot(dateContainer);
+      root.render(dateTimeElement);
+    </script>
+  </body>
+</html>

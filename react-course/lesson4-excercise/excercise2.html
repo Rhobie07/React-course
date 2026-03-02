@@ -1,0 +1,110 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Excercise 2</title>
+    <style>
+      h3 {
+        font-family: Arial;
+      }
+      .buttons-container {
+        display: flex;
+        margin-top: 20px;
+      }
+
+      .custom-button {
+        background-color: rgb(0, 123, 255);
+        color: white;
+        padding: 8px 15px;
+        margin-right: 10px;
+        border: none;
+        border-radius: 5px;
+        font-size: 15px;
+        cursor: pointer;
+      }
+
+      .input-container {
+        margin-top: 10px;
+      }
+
+      .input-email {
+        padding: 8px 15px;
+        border-radius: 5px;
+        border-width: 1px;
+        font-size: 15px;
+      }
+
+      .input-password {
+        padding: 8px 15px;
+        border-radius: 5px;
+        border-width: 1px;
+        font-size: 15px;
+        margin-right: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+      function HeadText() {
+        return (
+          <div className="header-container">
+            <h3>Hello, welcome to my website</h3>
+          </div>
+        );
+      }
+
+      function Buttons() {
+        return (
+          <div className="buttons-container">
+            <button className="custom-button">Login</button>
+            <button className="custom-button">Sign Up</button>
+          </div>
+        );
+      }
+
+      function InputEmail() {
+        return (
+          <div className="input-container">
+            <input placeholder="Email" size="30" className="input-email" />
+          </div>
+        );
+      }
+
+      function InputPassword() {
+        const [showPassword, setShowPassword] = React.useState(false);
+        return (
+          <div className="input-container">
+            <input
+              placeholder="Password"
+              size="30"
+              className="input-password"
+              type={showPassword ? "text" : "password"}
+            />
+            <button onClick={() => setShowPassword(!showPassword)}>
+              {showPassword ? "Hide" : "Show"}
+            </button>
+          </div>
+        );
+      }
+
+      function App() {
+        return (
+          <div className="app-container">
+            <HeadText />
+            <InputEmail />
+            <InputPassword />
+            <Buttons />
+          </div>
+        );
+      }
+
+      const container = document.querySelector(".js-container");
+      ReactDOM.createRoot(container).render(<App />);
+    </script>
+  </body>
+</html>

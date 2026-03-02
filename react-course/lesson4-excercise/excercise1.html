@@ -1,0 +1,63 @@
+<!doctype html>
+<html>
+  <head>
+    <title>React Basics</title>
+    <style>
+      .custom-button-on {
+        background-color: rgb(25, 135, 84);
+        border: none;
+        color: white;
+        padding: 12px 20px;
+        margin: 10px;
+        border-radius: 10px;
+      }
+      .custom-button-off {
+        background-color: rgb(220, 53, 69);
+        border: none;
+        color: white;
+        padding: 12px 20px;
+        margin: 10px;
+        border-radius: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/dayjs.js"></script>
+
+    <script src="react-basics.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+      function CustomButton() {
+        const [isButtonOn, setButtonState] = React.useState(true);
+        function handleClick() {
+          setButtonState(!isButtonOn);
+        }
+        return (
+          <div>
+            <button
+              className={isButtonOn ? "custom-button-on" : "custom-button-off"}
+              onClick={handleClick}
+            >
+              {isButtonOn ? "On" : "Off"}
+            </button>
+          </div>
+        );
+      }
+
+      const element = (
+        <div>
+          <CustomButton />
+        </div>
+      );
+
+      const container = document.querySelector(".js-container");
+      ReactDOM.createRoot(container).render(element);
+    </script>
+  </body>
+</html>

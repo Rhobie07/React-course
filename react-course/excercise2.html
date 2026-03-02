@@ -1,0 +1,46 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Excercise 2</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+      const paragraph = <p>Hello, Welcome to my website.</p>;
+      const button = <button>Login</button>;
+      const button2 = <button>Sign Up</button>;
+      const inputEmail = <input placeholder="Enter your email" size="30" />;
+      const inputPassword = (
+        <input placeholder="Enter your password" size="30" />
+      );
+
+      function input_email() {
+        return <div>{inputEmail}</div>;
+      }
+
+      function input_password() {
+        return <div>{inputPassword}</div>;
+      }
+
+      function App() {
+        return (
+          <>
+            {paragraph}
+            {input_email()}
+            {input_password()}
+            {button}
+            {button2}
+          </>
+        );
+      }
+
+      const container = document.querySelector(".js-container");
+      ReactDOM.createRoot(container).render(<App />);
+    </script>
+  </body>
+</html>

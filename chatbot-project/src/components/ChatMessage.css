@@ -1,0 +1,41 @@
+.chat-message-user {
+  display: flex;
+  justify-content: end;
+  align-items: start;
+}
+
+.chat-message-robot {
+  display: flex;
+  justify-content: start;
+  align-items: start;
+}
+
+.chat-message {
+  background-color: rgb(238, 238, 238);
+  padding: 15px 20px;
+  border-radius: 10px;
+  margin-right: 10px;
+  margin-left: 10px;
+  margin-bottom: 20px;
+  max-width: 300px;
+}
+
+.chat-message-timestamp {
+  font-size: 10px;
+  color: gray;
+  margin-top: 5px;
+}
+
+.chat-message-profile {
+  width: 45px;
+}
+
+.empty-chat-message {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.loading-gif {
+  height: 40px;
+  margin: -15px;
+}
