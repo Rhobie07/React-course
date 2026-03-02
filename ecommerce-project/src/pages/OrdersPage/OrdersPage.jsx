@@ -49,7 +49,7 @@ export function OrdersPage() {
                 <button className="buy-again-button button-primary">
                   <img
                     className="buy-again-icon"
-                    src="images/icons/buy-again.png"
+                    src={"images/icons/buy-again.png"}
                   />
                   <span className="buy-again-message">Add to Cart</span>
                 </button>
@@ -78,7 +78,7 @@ export function OrdersPage() {
                 <button className="buy-again-button button-primary">
                   <img
                     className="buy-again-icon"
-                    src="images/icons/buy-again.png"
+                    src={"images/icons/buy-again.png"}
                   />
                   <span className="buy-again-message">Add to Cart</span>
                 </button>
@@ -127,7 +127,7 @@ export function OrdersPage() {
                 <button className="buy-again-button button-primary">
                   <img
                     className="buy-again-icon"
-                    src="images/icons/buy-again.png"
+                    src={"images/icons/buy-again.png"}
                   />
                   <span className="buy-again-message">Add to Cart</span>
                 </button>
