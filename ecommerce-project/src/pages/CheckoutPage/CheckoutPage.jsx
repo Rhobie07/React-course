@@ -5,6 +5,7 @@ export function CheckOutPage() {
   return (
     <>
       <title>Checkout</title>
+      <link rel="icon" href="/cart-favicon.png" />
 
       <CheckoutHeader />
 
