@@ -1,7 +1,7 @@
 import { Routes, Route } from "react-router";
-import { HomePage } from "./pages/HomePage";
-import { CheckOutPage } from "./pages/CheckoutPage";
-import { OrdersPage } from "./pages/OrdersPage";
+import { HomePage } from "./pages/HomePage/HomePage";
+import { CheckOutPage } from "./pages/CheckoutPage/CheckoutPage";
+import { OrdersPage } from "./pages/OrdersPage/OrdersPage";
 import "./App.css";
 
 function App() {
