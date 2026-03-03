@@ -3,7 +3,7 @@ import axios from "axios";
 import { Header } from "../../components/Header";
 import checkmarkIcon from "../../assets/images/icons/checkmark.png";
 import "./HomePage.css";
-import { formatMoney } from "../utils/money";
+import { formatMoney } from "../../utils/money";
 
 export function HomePage({ cart }) {
   const [products, setProducts] = useState([]);
