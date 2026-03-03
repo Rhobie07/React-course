@@ -1,14 +1,20 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { Header } from "../../components/Header";
+import checkmarkIcon from "../../assets/images/icons/checkmark.png";
 import "./HomePage.css";
 
 export function HomePage() {
   const [products, setProducts] = useState([]);
+  const [cart, setCart] = useState([]);
 
   useEffect(() => {
     axios.get("http://localhost:3000/api/products").then((response) => {
       setProducts(response.data);
+    });
+
+    axios.get("http://localhost:3000/api/cart-items").then((response) => {
+      setCart(response.data);
     });
   }, []);
 
@@ -17,7 +23,7 @@ export function HomePage() {
       <title>Ecommerce Project</title>
       <link rel="icon" href="/home-favicon.png" />
 
-      <Header />
+      <Header cart={cart} />
 
       <div className="home-page">
         <div className="products-grid">
@@ -64,7 +70,7 @@ export function HomePage() {
                 <div className="product-spacer"></div>
 
                 <div className="added-to-cart">
-                  <img src={"images/icons/checkmark.png"} />
+                  <img src={checkmarkIcon} />
                   Added
                 </div>
 
