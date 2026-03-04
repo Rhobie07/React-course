@@ -18,14 +18,17 @@ export function CheckOutPage({ cart, loadCart }) {
       setDeliveryOptions(response.data);
     };
 
+    fetchCheckoutData();
+  }, []);
+
+  useEffect(() => {
     const fetchPaymentData = async () => {
       const response = await axios.get("/api/payment-summary");
       setPaymentSummary(response.data);
     };
-
-    fetchCheckoutData();
     fetchPaymentData();
   }, [cart]);
+
   return (
     <>
       <title>Checkout</title>
