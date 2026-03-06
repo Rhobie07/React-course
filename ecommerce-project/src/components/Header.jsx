@@ -4,7 +4,7 @@ import Logo from "../assets/images/logo-white.png";
 import MobileLogo from "../assets/images/mobile-logo-white.png";
 import searchIcon from "../assets/images/icons/search-icon.png";
 import cartIcon from "../assets/images/icons/cart-icon.png";
-import "./Header.css";
+import "./header.css";
 
 export function Header({ cart }) {
   let totalQuantity = 0;
