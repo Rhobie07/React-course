@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
-import { Header } from "../../components/Header";
+import { Header } from "../../components/Header.jsx";
 import { ProductGrid } from "./ProductsGrid.jsx";
 import { useSearchParams } from "react-router";
 import "./HomePage.css";
