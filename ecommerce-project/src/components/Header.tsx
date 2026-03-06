@@ -1,15 +1,21 @@
 import { NavLink, useSearchParams, useNavigate } from "react-router";
-import { useState } from "react";
+import { useState, type SetStateAction } from "react";
 import Logo from "../assets/images/logo-white.png";
 import MobileLogo from "../assets/images/mobile-logo-white.png";
 import searchIcon from "../assets/images/icons/search-icon.png";
 import cartIcon from "../assets/images/icons/cart-icon.png";
 import "./header.css";
 
-export function Header({ cart }) {
+type CartItem = {
+  product: string;
+  quantity: number;
+  deliveryOptionId: string;
+};
+
+export function Header({ cart }: { cart: CartItem[] }) {
   let totalQuantity = 0;
 
-  cart.forEach((cartItem) => {
+  cart?.forEach((cartItem: { quantity: number }) => {
     totalQuantity += cartItem.quantity;
   });
 
@@ -19,7 +25,9 @@ export function Header({ cart }) {
   const searchText = searchParams.get("search");
   const [search, setSearch] = useState(searchText || "");
 
-  const updateSearchInput = (event) => {
+  const updateSearchInput = (event: {
+    target: { value: SetStateAction<string> };
+  }) => {
     setSearch(event.target.value);
   };
 
